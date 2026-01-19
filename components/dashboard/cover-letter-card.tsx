@@ -42,20 +42,21 @@ export function CoverLetterCard({ letter }: CoverLetterCardProps) {
   const lastModified = new Date(letter.updatedAt).toLocaleDateString()
 
   return (
-    <Card className="p-6 hover:shadow-lg transition-shadow">
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-primary/10 rounded-lg">
-            <BookOpen className="w-5 h-5 text-primary" />
+    <Card className="glass-card p-4 sm:p-6 border border-border/50 group overflow-hidden relative">
+      <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+      <div className="flex items-start justify-between mb-3 sm:mb-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <div className="p-1.5 sm:p-2 bg-secondary/10 rounded-lg shrink-0">
+            <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-secondary" />
           </div>
-          <div>
-            <h3 className="font-semibold text-lg line-clamp-1">{letter.title}</h3>
-            <p className="text-sm text-muted-foreground">Modified {lastModified}</p>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-semibold text-base sm:text-lg line-clamp-1">{letter.title}</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground">Modified {lastModified}</p>
           </div>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" className="shrink-0">
               ⋮
             </Button>
           </DropdownMenuTrigger>
@@ -73,7 +74,7 @@ export function CoverLetterCard({ letter }: CoverLetterCardProps) {
       </div>
 
       {/* Cover Letter Info */}
-      <div className="mb-4 space-y-1 text-sm">
+      <div className="mb-3 sm:mb-4 space-y-1 text-xs sm:text-sm">
         <p className="text-muted-foreground">Company: {letter.recipientInfo?.companyName || 'Not specified'}</p>
         <p className="text-muted-foreground">Contact: {letter.recipientInfo?.contactPerson || 'Not specified'}</p>
         <p className="text-muted-foreground capitalize">Format: {letter.format}</p>
@@ -81,7 +82,7 @@ export function CoverLetterCard({ letter }: CoverLetterCardProps) {
 
       {/* Actions */}
       <Link href={`/dashboard/cover-letter/${letter.id}`} className="block w-full">
-        <Button className="w-full">Edit Letter</Button>
+        <Button className="w-full text-sm sm:text-base">Edit Letter</Button>
       </Link>
     </Card>
   )

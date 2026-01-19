@@ -155,71 +155,144 @@ export default function ResumeEditorPage() {
   console.log('✅ Rendering resume editor for:', currentResume.title)
 
   return (
-    <div className="flex flex-col h-screen bg-gradient-to-br from-background via-blue-50 to-purple-50 dark:from-background dark:via-blue-950 dark:to-purple-950">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-background via-blue-50 to-purple-50 dark:from-background dark:via-blue-950 dark:to-purple-950">
       {/* Header */}
-      <div className="border-b border-border/50 backdrop-blur-sm p-4 flex justify-between items-center bg-background/80">
-        <div className="flex items-center gap-4">
+      <div className="border-b border-border/50 backdrop-blur-sm p-3 sm:p-4 flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between items-start sm:items-center bg-background/80">
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
           <Link href="/dashboard">
-            <Button variant="ghost" size="sm" className="gap-2 rounded-lg">
+            <Button variant="ghost" size="sm" className="gap-2 rounded-lg shrink-0">
               <ChevronLeft className="w-4 h-4" />
-              Back
+              <span className="hidden sm:inline">Back</span>
             </Button>
           </Link>
-          <div>
-            <h1 className="text-2xl font-bold">{currentResume.title}</h1>
-            <p className="text-xs text-muted-foreground">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-lg sm:text-2xl font-bold truncate">{currentResume.title}</h1>
+            <p className="text-xs text-muted-foreground hidden sm:block">
               Last updated: {new Date(currentResume.updatedAt).toLocaleString()}
             </p>
           </div>
         </div>
-        <button className="gradient-btn inline-flex items-center gap-2">
+        <button className="gradient-btn inline-flex items-center gap-2 text-sm shrink-0">
           <Download className="w-4 h-4" />
-          Export PDF
+          <span className="hidden sm:inline">Export PDF</span>
+          <span className="sm:hidden">Export</span>
         </button>
       </div>
 
-      {/* Main Content - Split Screen */}
-      <div className="flex-1 overflow-hidden flex gap-6 p-6">
-        {/* Editor - Left Side */}
-        <div className="flex-1 overflow-auto glass-card p-6 rounded-2xl">
-          <div className="max-w-2xl">
-            <div className="mb-6">
-              <h2 className="text-lg font-bold mb-1">Build Your Resume</h2>
-              <p className="text-sm text-muted-foreground">Complete each section to improve your ATS score</p>
+      {/* Main Content - Responsive Layout */}
+      <div className="flex-1 overflow-hidden">
+        {/* Desktop: Side by side */}
+        <div className="hidden lg:flex gap-6 p-6 h-full">
+          {/* Editor - Left Side */}
+          <div className="flex-1 overflow-auto glass-card p-6 rounded-2xl">
+            <div className="max-w-2xl">
+              <div className="mb-6">
+                <h2 className="text-lg font-bold mb-1">Build Your Resume</h2>
+                <p className="text-sm text-muted-foreground">Complete each section to improve your ATS score</p>
+              </div>
+              <ResumeTabs />
             </div>
-            <ResumeTabs />
+          </div>
+
+          {/* Preview - Right Side */}
+          <div className="w-[420px] flex flex-col gap-4">
+            {/* Live Preview Card */}
+            <div className="flex-1 glass-card rounded-2xl overflow-hidden flex flex-col border border-border/50 shadow-2xl">
+              <div className="bg-gradient-to-r from-primary to-secondary text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                  <h3 className="font-bold">Live Preview</h3>
+                  <p className="text-xs opacity-90">Updates as you type</p>
+                </div>
+                <div className="text-3xl font-bold">{currentResume.atsScore || 0}</div>
+              </div>
+              <div className="flex-1 overflow-auto bg-white dark:bg-card p-4">
+                <ResumePreview resume={currentResume} />
+              </div>
+            </div>
+            
+            {/* Quick Stats */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="glass-card p-4 rounded-xl text-center">
+                <div className="text-2xl font-bold text-primary">{currentResume.skills?.length || 0}</div>
+                <p className="text-xs text-muted-foreground mt-1">Skills</p>
+              </div>
+              <div className="glass-card p-4 rounded-xl text-center">
+                <div className="text-2xl font-bold text-secondary">{currentResume.experience?.length || 0}</div>
+                <p className="text-xs text-muted-foreground mt-1">Jobs</p>
+              </div>
+              <div className="glass-card p-4 rounded-xl text-center">
+                <div className="text-2xl font-bold text-accent">{currentResume.education?.length || 0}</div>
+                <p className="text-xs text-muted-foreground mt-1">Education</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Preview - Right Side */}
-        <div className="w-[420px] flex flex-col gap-4">
-          {/* Live Preview Card */}
-          <div className="flex-1 glass-card rounded-2xl overflow-hidden flex flex-col border border-border/50 shadow-2xl">
-            <div className="bg-gradient-to-r from-primary to-secondary text-white px-6 py-4 flex items-center justify-between">
-              <div>
-                <h3 className="font-bold">Live Preview</h3>
-                <p className="text-xs opacity-90">Updates as you type</p>
+        {/* Mobile & Tablet: Stacked with tabs */}
+        <div className="lg:hidden flex flex-col h-full">
+          {/* Mobile Stats Bar */}
+          <div className="p-3 border-b bg-background/80">
+            <div className="flex justify-between items-center">
+              <div className="flex gap-4 text-sm">
+                <div className="flex items-center gap-1">
+                  <div className="w-2 h-2 bg-primary rounded-full"></div>
+                  <span className="text-muted-foreground">ATS Score:</span>
+                  <span className="font-bold">{currentResume.atsScore || 0}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <div className="w-2 h-2 bg-secondary rounded-full"></div>
+                  <span className="text-muted-foreground">Skills:</span>
+                  <span className="font-bold">{currentResume.skills?.length || 0}</span>
+                </div>
               </div>
-              <div className="text-3xl font-bold">{currentResume.atsScore || 0}</div>
-            </div>
-            <div className="flex-1 overflow-auto bg-white dark:bg-card p-4">
-              <ResumePreview resume={currentResume} />
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => {
+                  const previewElement = document.getElementById('mobile-preview')
+                  if (previewElement) {
+                    previewElement.scrollIntoView({ behavior: 'smooth' })
+                  }
+                }}
+                className="text-xs"
+              >
+                View Preview
+              </Button>
             </div>
           </div>
-          
-          {/* Quick Stats */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="glass-card p-4 rounded-xl text-center">
-              <div className="text-2xl font-bold text-primary">{currentResume.skills?.length || 0}</div>
-              <p className="text-xs text-muted-foreground mt-1">Skills</p>
+
+          {/* Editor Section */}
+          <div className="flex-1 overflow-auto p-3 sm:p-6">
+            <div className="max-w-4xl mx-auto">
+              <div className="mb-4 sm:mb-6">
+                <h2 className="text-lg font-bold mb-1">Build Your Resume</h2>
+                <p className="text-sm text-muted-foreground">Complete each section to improve your ATS score</p>
+              </div>
+              <ResumeTabs />
             </div>
-            <div className="glass-card p-4 rounded-xl text-center">
-              <div className="text-2xl font-bold text-secondary">{currentResume.experience?.length || 0}</div>
-              <p className="text-xs text-muted-foreground mt-1">Jobs</p>
-            </div>
-            <div className="glass-card p-4 rounded-xl text-center">
-              <div className="text-2xl font-bold text-accent">{currentResume.education?.length || 0}</div>
-              <p className="text-xs text-muted-foreground mt-1">Education</p>
+          </div>
+
+          {/* Mobile Preview Section */}
+          <div id="mobile-preview" className="border-t bg-background/80">
+            <div className="p-3 sm:p-4">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-bold text-sm">Live Preview</h3>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
+                  className="text-xs"
+                >
+                  Back to Editor
+                </Button>
+              </div>
+              <div className="glass-card rounded-xl overflow-hidden border border-border/50 max-h-96 overflow-y-auto">
+                <div className="bg-white dark:bg-card p-3 sm:p-4">
+                  <ResumePreview resume={currentResume} />
+                </div>
+              </div>
             </div>
           </div>
         </div>

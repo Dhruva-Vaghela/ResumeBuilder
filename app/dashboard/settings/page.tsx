@@ -183,10 +183,10 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="container max-w-4xl mx-auto p-6 space-y-8">
+    <div className="container max-w-4xl mx-auto p-4 sm:p-6 space-y-6 sm:space-y-8">
       <div className="flex items-center space-x-2">
-        <Settings className="w-6 h-6" />
-        <h1 className="text-3xl font-bold">Settings</h1>
+        <Settings className="w-5 h-5 sm:w-6 sm:h-6" />
+        <h1 className="text-2xl sm:text-3xl font-bold">Settings</h1>
       </div>
 
       {message && (
@@ -212,7 +212,7 @@ export default function SettingsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -340,7 +340,7 @@ export default function SettingsPage() {
             
             <div className="space-y-2">
               <Label htmlFor="deleteConfirm">
-                Type <code className="bg-muted px-1 rounded">DELETE</code> to confirm
+                Type <code className="bg-muted px-1 rounded text-xs sm:text-sm">DELETE</code> to confirm
               </Label>
               <Input
                 id="deleteConfirm"

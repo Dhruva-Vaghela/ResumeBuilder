@@ -16,34 +16,49 @@ export function ResumeTabs() {
 
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-4xl">
-      <TabsList className="grid w-full grid-cols-7">
-        <TabsTrigger value="personal">Personal</TabsTrigger>
-        <TabsTrigger value="summary">Summary</TabsTrigger>
-        <TabsTrigger value="experience">Experience</TabsTrigger>
-        <TabsTrigger value="education">Education</TabsTrigger>
-        <TabsTrigger value="skills">Skills</TabsTrigger>
-        <TabsTrigger value="ats">ATS Score</TabsTrigger>
-        <TabsTrigger value="matcher">JD Match</TabsTrigger>
+      <TabsList className="grid w-full grid-cols-4 sm:grid-cols-7 gap-1 h-auto p-1">
+        <TabsTrigger value="personal" className="text-xs sm:text-sm px-2 sm:px-3 py-2">
+          <span className="sm:hidden">Info</span>
+          <span className="hidden sm:inline">Personal</span>
+        </TabsTrigger>
+        <TabsTrigger value="summary" className="text-xs sm:text-sm px-2 sm:px-3 py-2">Summary</TabsTrigger>
+        <TabsTrigger value="experience" className="text-xs sm:text-sm px-2 sm:px-3 py-2">
+          <span className="sm:hidden">Work</span>
+          <span className="hidden sm:inline">Experience</span>
+        </TabsTrigger>
+        <TabsTrigger value="education" className="text-xs sm:text-sm px-2 sm:px-3 py-2">
+          <span className="sm:hidden">Edu</span>
+          <span className="hidden sm:inline">Education</span>
+        </TabsTrigger>
+        <TabsTrigger value="skills" className="text-xs sm:text-sm px-2 sm:px-3 py-2 sm:col-span-1 col-span-4">Skills</TabsTrigger>
+        <TabsTrigger value="ats" className="text-xs sm:text-sm px-2 sm:px-3 py-2 sm:col-span-1 col-span-2">
+          <span className="sm:hidden">ATS</span>
+          <span className="hidden sm:inline">ATS Score</span>
+        </TabsTrigger>
+        <TabsTrigger value="matcher" className="text-xs sm:text-sm px-2 sm:px-3 py-2 sm:col-span-1 col-span-2">
+          <span className="sm:hidden">Match</span>
+          <span className="hidden sm:inline">JD Match</span>
+        </TabsTrigger>
       </TabsList>
 
       <TabsContent value="personal" className="space-y-4">
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Personal Information</h2>
+          <h2 className="text-xl sm:text-2xl font-bold">Personal Information</h2>
           <PersonalInfoForm />
         </div>
       </TabsContent>
 
       <TabsContent value="summary" className="space-y-4">
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Professional Summary</h2>
+          <h2 className="text-xl sm:text-2xl font-bold">Professional Summary</h2>
           <SummaryForm />
         </div>
       </TabsContent>
 
       <TabsContent value="experience" className="space-y-4">
         <div className="space-y-4">
-          <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-bold">Work Experience</h2>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+            <h2 className="text-xl sm:text-2xl font-bold">Work Experience</h2>
             <TemplateSelector />
           </div>
           <ExperienceForm />
@@ -52,28 +67,28 @@ export function ResumeTabs() {
 
       <TabsContent value="education" className="space-y-4">
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Education</h2>
+          <h2 className="text-xl sm:text-2xl font-bold">Education</h2>
           <EducationForm />
         </div>
       </TabsContent>
 
       <TabsContent value="skills" className="space-y-4">
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Skills</h2>
+          <h2 className="text-xl sm:text-2xl font-bold">Skills</h2>
           <SkillsForm />
         </div>
       </TabsContent>
 
       <TabsContent value="ats" className="space-y-4">
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold">ATS Score & Analysis</h2>
+          <h2 className="text-xl sm:text-2xl font-bold">ATS Score & Analysis</h2>
           <ATSScoreSection />
         </div>
       </TabsContent>
 
       <TabsContent value="matcher" className="space-y-4">
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Job Description Matcher</h2>
+          <h2 className="text-xl sm:text-2xl font-bold">Job Description Matcher</h2>
           <JDMatcherSection />
         </div>
       </TabsContent>

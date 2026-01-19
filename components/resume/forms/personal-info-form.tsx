@@ -81,9 +81,9 @@ export function PersonalInfoForm() {
   }
 
   return (
-    <Card className="p-6">
-      <div className="grid md:grid-cols-2 gap-6">
-        <div>
+    <Card className="p-4 sm:p-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <div className="sm:col-span-2">
           <Label htmlFor="fullName">Full Name *</Label>
           <Input
             id="fullName"
@@ -114,7 +114,7 @@ export function PersonalInfoForm() {
           />
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <Label htmlFor="location">Location</Label>
           <Input
             id="location"
