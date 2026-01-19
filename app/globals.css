@@ -1,0 +1,277 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Vibrant AI Professional - Light Mode */
+  --background: #F8FAFF;
+  --foreground: #0B1220;
+  --card: #FFFFFF;
+  --card-foreground: #0B1220;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1220;
+  
+  /* AI Gradient Colors */
+  --primary: #2563EB;
+  --primary-foreground: #FFFFFF;
+  --secondary: #7C3AED;
+  --secondary-foreground: #FFFFFF;
+  --accent: #22C55E;
+  --accent-foreground: #0B1220;
+  --highlight: #F59E0B;
+  
+  /* UI Elements */
+  --muted: #E8F0FF;
+  --muted-foreground: #64748B;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E0E7FF;
+  --input: #F1F5FF;
+  --ring: #2563EB;
+  
+  /* Charts & Data Viz */
+  --chart-1: #2563EB;
+  --chart-2: #7C3AED;
+  --chart-3: #22C55E;
+  --chart-4: #F59E0B;
+  --chart-5: #EC4899;
+  
+  /* Sizing */
+  --radius: 0.875rem;
+  
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0B1220;
+  --sidebar-primary: #2563EB;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #7C3AED;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #E0E7FF;
+  --sidebar-ring: #2563EB;
+  
+  /* Gradients */
+  --gradient-blue-purple: linear-gradient(90deg, #2563EB, #7C3AED);
+  --gradient-purple-pink: linear-gradient(90deg, #7C3AED, #EC4899);
+}
+
+.dark {
+  /* Vibrant AI Professional - Dark Mode */
+  --background: #0B1220;
+  --foreground: #F1F5FF;
+  --card: #1A2A3F;
+  --card-foreground: #F1F5FF;
+  --popover: #1A2A3F;
+  --popover-foreground: #F1F5FF;
+  
+  /* AI Gradient Colors (adjusted for dark) */
+  --primary: #3B82F6;
+  --primary-foreground: #0B1220;
+  --secondary: #A78BFA;
+  --secondary-foreground: #0B1220;
+  --accent: #4ADE80;
+  --accent-foreground: #0B1220;
+  --highlight: #FBBF24;
+  
+  /* UI Elements */
+  --muted: #2A3D55;
+  --muted-foreground: #94A3B8;
+  --destructive: #EF4444;
+  --destructive-foreground: #0B1220;
+  --border: #2A3D55;
+  --input: #1A2A3F;
+  --ring: #3B82F6;
+  
+  /* Charts & Data Viz */
+  --chart-1: #3B82F6;
+  --chart-2: #A78BFA;
+  --chart-3: #4ADE80;
+  --chart-4: #FBBF24;
+  --chart-5: #F472B6;
+  
+  /* Sidebar */
+  --sidebar: #1A2A3F;
+  --sidebar-foreground: #F1F5FF;
+  --sidebar-primary: #3B82F6;
+  --sidebar-primary-foreground: #0B1220;
+  --sidebar-accent: #A78BFA;
+  --sidebar-accent-foreground: #0B1220;
+  --sidebar-border: #2A3D55;
+  --sidebar-ring: #3B82F6;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Gradient Button Styles */
+.gradient-btn {
+  background: var(--gradient-blue-purple);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+.gradient-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.6);
+}
+
+.gradient-btn:active {
+  transform: translateY(0);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1.125rem;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-4px);
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: var(--gradient-blue-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow Effect for Buttons */
+.btn-glow {
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.8);
+}
+
+/* AI Loading Animation */
+@keyframes ai-sparkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.ai-loading {
+  animation: ai-sparkle 2s ease-in-out infinite;
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Card Border Gradient on Hover */
+.border-gradient {
+  position: relative;
+  border-radius: 1.125rem;
+  overflow: hidden;
+}
+
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-blue-purple);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: 1.125rem;
+}
+
+.border-gradient:hover::before {
+  opacity: 0.1;
+}
