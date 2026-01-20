@@ -2,6 +2,8 @@
 
 import { useResumeStore } from '@/lib/store/resume-store-backend'
 import { Resume } from '@/lib/types/resume'
+import { DEGREE_OPTIONS } from '@/lib/constants/education'
+import { formatMonthYear, formatDateRange } from '@/lib/utils/date-formatter'
 
 interface ResumePreviewProps {
   resume?: Resume
@@ -20,19 +22,40 @@ export function ResumePreview({ resume: propResume }: ResumePreviewProps) {
   }
 
   return (
-    <div className="p-8 font-serif text-sm leading-relaxed bg-white">
+    <div className="p-8 font-serif text-sm leading-relaxed bg-white select-text">
       {/* Header */}
       <div className="text-center mb-6 border-b pb-4">
-        <h1 className="text-2xl font-bold">{resume.personalInfo?.fullName || 'Your Name'}</h1>
-        <div className="text-xs space-y-0.5 mt-1">
-          {resume.personalInfo?.email && <p>{resume.personalInfo.email}</p>}
-          {resume.personalInfo?.phone && <p>{resume.personalInfo.phone}</p>}
-          {resume.personalInfo?.location && <p>{resume.personalInfo.location}</p>}
-          <div className="flex justify-center gap-2 text-xs">
-            {resume.personalInfo?.linkedin && <span>{resume.personalInfo.linkedin}</span>}
-            {resume.personalInfo?.portfolio && <span>•</span>}
-            {resume.personalInfo?.portfolio && <span>{resume.personalInfo.portfolio}</span>}
-          </div>
+        <h1 className="text-2xl font-bold mb-3">{resume.personalInfo?.fullName || 'Your Name'}</h1>
+        <div className="text-sm space-y-2">
+          {resume.personalInfo?.email && (
+            <div className="block">
+              {resume.personalInfo.email}
+            </div>
+          )}
+          {resume.personalInfo?.phone && (
+            <div className="block">
+              {resume.personalInfo.phone}
+            </div>
+          )}
+          {resume.personalInfo?.location && (
+            <div className="block">
+              {resume.personalInfo.location}
+            </div>
+          )}
+          {(resume.personalInfo?.linkedin || resume.personalInfo?.portfolio) && (
+            <div className="block mt-3 space-x-3">
+              {resume.personalInfo?.linkedin && (
+                <span className="text-blue-600 hover:underline">
+                  {resume.personalInfo.linkedin}
+                </span>
+              )}
+              {resume.personalInfo?.portfolio && (
+                <span className="text-blue-600 hover:underline">
+                  {resume.personalInfo.portfolio}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -55,7 +78,7 @@ export function ResumePreview({ resume: propResume }: ResumePreviewProps) {
                 <div className="flex justify-between text-xs">
                   <span>{exp.company}</span>
                   <span>
-                    {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
+                    {formatDateRange(exp.startDate, exp.endDate, exp.current)}
                   </span>
                 </div>
                 {exp.bullets && exp.bullets.length > 0 && (
@@ -78,16 +101,22 @@ export function ResumePreview({ resume: propResume }: ResumePreviewProps) {
         <div className="mb-4">
           <h2 className="text-sm font-bold uppercase border-b mb-2">Education</h2>
           <div className="space-y-2">
-            {resume.education.map((edu) => (
-              <div key={edu.id} className="text-xs">
-                <div className="font-semibold">{edu.degree} in {edu.field}</div>
-                <div className="flex justify-between">
-                  <span>{edu.school}</span>
-                  <span>{edu.endDate}</span>
+            {resume.education.map((edu) => {
+              const degreeDisplay = edu.degree === 'other' && edu.customDegree 
+                ? edu.customDegree 
+                : DEGREE_OPTIONS.find(opt => opt.value === edu.degree)?.label || edu.degree
+              
+              return (
+                <div key={edu.id} className="text-xs">
+                  <div className="font-semibold">{degreeDisplay} in {edu.field}</div>
+                  <div className="flex justify-between">
+                    <span>{edu.school}</span>
+                    <span>{formatDateRange(edu.startDate, edu.endDate)}</span>
+                  </div>
+                  {edu.gpa && <div className="text-xs">GPA: {edu.gpa}</div>}
                 </div>
-                {edu.gpa && <div className="text-xs">GPA: {edu.gpa}</div>}
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       )}
@@ -122,13 +151,42 @@ export function ResumePreview({ resume: propResume }: ResumePreviewProps) {
       {resume.sections?.certifications && resume.certifications && resume.certifications.length > 0 && (
         <div className="mb-4">
           <h2 className="text-sm font-bold uppercase border-b mb-2">Certifications</h2>
-          <ul className="text-xs space-y-1">
-            {resume.certifications.map((cert) => (
-              <li key={cert.id} className="list-disc list-inside">
-                {cert.name} - {cert.issuer}
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-2">
+            {resume.certifications.map((cert) => {
+              const isExpired = cert.expiryDate && new Date(cert.expiryDate + '-01') < new Date()
+              
+              return (
+                <div key={cert.id} className="text-xs">
+                  <div className="font-semibold flex items-center gap-2">
+                    {cert.name}
+                    {isExpired && (
+                      <span className="text-red-600 text-xs bg-red-50 px-1 py-0.5 rounded">
+                        Expired
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex justify-between items-start">
+                    <span>{cert.issuer}</span>
+                    <div className="text-right">
+                      {cert.date && <div>Issued: {formatMonthYear(cert.date)}</div>}
+                      {cert.expiryDate && (
+                        <div className={isExpired ? 'text-red-600' : ''}>
+                          Expires: {formatMonthYear(cert.expiryDate)}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  {cert.link && (
+                    <div className="text-blue-600 hover:underline mt-1">
+                      <a href={cert.link} target="_blank" rel="noopener noreferrer" className="text-xs">
+                        View Credential
+                      </a>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
       )}
 

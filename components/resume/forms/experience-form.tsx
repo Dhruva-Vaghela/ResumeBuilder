@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Plus, Trash2 } from 'lucide-react'
 import { useDebounce } from '@/hooks/use-debounce'
+import { MonthYearPicker } from '@/components/ui/date-picker'
 
 export function ExperienceForm() {
   const resume = useResumeStore((state) => state.currentResume)
@@ -117,20 +118,19 @@ export function ExperienceForm() {
             </div>
             <div>
               <Label>Start Date</Label>
-              <Input
-                type="month"
+              <MonthYearPicker
                 value={exp.startDate}
-                onChange={(e) => handleUpdateExperience(exp.id, { startDate: e.target.value })}
+                onChange={(value) => handleUpdateExperience(exp.id, { startDate: value })}
+                placeholder="Select start date"
               />
             </div>
             <div>
               <Label>End Date</Label>
-              <Input
-                type="month"
+              <MonthYearPicker
                 value={exp.endDate}
-                onChange={(e) => handleUpdateExperience(exp.id, { endDate: e.target.value })}
+                onChange={(value) => handleUpdateExperience(exp.id, { endDate: value })}
+                placeholder={exp.current ? 'Present' : 'Select end date'}
                 disabled={exp.current}
-                placeholder={exp.current ? 'Present' : ''}
               />
             </div>
           </div>

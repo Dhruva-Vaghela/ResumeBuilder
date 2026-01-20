@@ -8,6 +8,15 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Plus, Trash2 } from 'lucide-react'
 import { useDebounce } from '@/hooks/use-debounce'
+import { MonthYearPicker } from '@/components/ui/date-picker'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { DEGREE_OPTIONS } from '@/lib/constants/education'
 
 export function EducationForm() {
   const resume = useResumeStore((state) => state.currentResume)
@@ -63,11 +72,29 @@ export function EducationForm() {
             </div>
             <div>
               <Label>Degree *</Label>
-              <Input
+              <Select
                 value={edu.degree}
-                onChange={(e) => handleUpdateEducation(edu.id, { degree: e.target.value })}
-                placeholder="e.g., Bachelor of Science"
-              />
+                onValueChange={(value) => handleUpdateEducation(edu.id, { degree: value })}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select degree type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {DEGREE_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {edu.degree === 'other' && (
+                <Input
+                  className="mt-2"
+                  value={edu.customDegree || ''}
+                  onChange={(e) => handleUpdateEducation(edu.id, { customDegree: e.target.value })}
+                  placeholder="Enter custom degree name"
+                />
+              )}
             </div>
             <div>
               <Label>Field of Study *</Label>
@@ -87,18 +114,18 @@ export function EducationForm() {
             </div>
             <div>
               <Label>Start Date</Label>
-              <Input
-                type="month"
+              <MonthYearPicker
                 value={edu.startDate}
-                onChange={(e) => handleUpdateEducation(edu.id, { startDate: e.target.value })}
+                onChange={(value) => handleUpdateEducation(edu.id, { startDate: value })}
+                placeholder="Select start date"
               />
             </div>
             <div>
               <Label>End Date</Label>
-              <Input
-                type="month"
+              <MonthYearPicker
                 value={edu.endDate}
-                onChange={(e) => handleUpdateEducation(edu.id, { endDate: e.target.value })}
+                onChange={(value) => handleUpdateEducation(edu.id, { endDate: value })}
+                placeholder="Select end date"
               />
             </div>
             <div>

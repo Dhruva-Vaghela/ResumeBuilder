@@ -39,19 +39,13 @@ export function PersonalInfoForm() {
 
   // Debounced function to update backend
   const debouncedUpdatePersonalInfo = useDebounce((updatedInfo: any) => {
-    console.log('📝 Sending debounced update to backend:', updatedInfo)
-    updatePersonalInfo(updatedInfo)
-      .then(() => {
-        console.log('✅ Personal info update successful')
-      })
-      .catch(error => {
-        console.error('❌ Failed to update personal info:', error)
-        alert('Failed to update personal information. Please try again.')
-      })
+    updatePersonalInfo(updatedInfo).catch(error => {
+      console.error('❌ Failed to update personal info:', error)
+      alert('Failed to update personal information. Please try again.')
+    })
   }, 500)
 
   const handleChange = (field: string, value: string) => {
-    console.log('🔄 Updating personal info field:', field, 'with value:', value)
     
     // Update local state immediately for responsive UI
     setLocalPersonalInfo(prev => ({

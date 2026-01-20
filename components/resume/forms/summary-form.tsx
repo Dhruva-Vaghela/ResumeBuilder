@@ -25,7 +25,6 @@ export function SummaryForm() {
 
   // Debounced function to update backend
   const debouncedUpdateSummary = useDebounce((value: string) => {
-    console.log('📝 Sending debounced summary update to backend:', value.length, 'characters')
     updateSummary(value).catch(error => {
       console.error('❌ Failed to update summary:', error)
       alert('Failed to update professional summary. Please try again.')
@@ -33,7 +32,6 @@ export function SummaryForm() {
   }, 500)
 
   const handleChange = (value: string) => {
-    console.log('🔄 Updating professional summary:', value.length, 'characters')
     
     // Update local state immediately for responsive UI
     setLocalSummary(value)

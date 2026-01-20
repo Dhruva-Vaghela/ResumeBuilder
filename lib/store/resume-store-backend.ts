@@ -105,12 +105,9 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
   },
 
   fetchResume: async (id: string) => {
-    console.log('📡 fetchResume called with ID:', id)
     set({ isLoading: true, error: null })
     try {
       const response = await fetch(`/api/resumes/${id}`)
-      
-      console.log('📡 API response status:', response.status)
       
       if (!response.ok) {
         const errorText = await response.text()
@@ -120,8 +117,6 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
       
       const data = await response.json()
       const resume = data.resume
-      
-      console.log('✅ Resume fetched successfully:', resume?.title)
       
       set((state) => ({
         currentResumeId: id,
@@ -139,15 +134,12 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
   },
 
   updateResume: async (id: string, data: Partial<Resume>) => {
-    console.log('🔄 updateResume called with ID:', id, 'data:', data)
     try {
       const response = await fetch(`/api/resumes/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       })
-      
-      console.log('📡 Update response status:', response.status)
       
       if (!response.ok) {
         const errorText = await response.text()
@@ -157,8 +149,6 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
       
       const result = await response.json()
       const updatedResume = result.resume
-      
-      console.log('✅ Resume updated successfully:', updatedResume?.title)
       
       set((state) => ({
         currentResume: state.currentResumeId === id ? updatedResume : state.currentResume,
@@ -176,21 +166,17 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
   },
 
   deleteResume: async (id: string) => {
-    console.log('🗑️ Deleting resume:', id)
     try {
       const response = await fetch(`/api/resumes/${id}`, {
         method: 'DELETE'
       })
       
-      console.log('🗑️ Delete response status:', response.status)
       
       if (!response.ok) {
         const errorText = await response.text()
         console.error('❌ Delete error response:', errorText)
         throw new Error(`Failed to delete resume: ${response.status}`)
       }
-      
-      console.log('✅ Resume deleted successfully')
       
       set((state) => {
         const remaining = state.resumes.filter(r => r.id !== id)
@@ -238,18 +224,15 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
   },
 
   setCurrentResume: (id: string) => {
-    console.log('🔄 setCurrentResume called with ID:', id)
     const state = get()
     const existingResume = state.resumes.find(r => r.id === id)
     
     if (existingResume) {
-      console.log('✅ Found existing resume in store:', existingResume.title)
       set({
         currentResumeId: id,
         currentResume: existingResume
       })
     } else {
-      console.log('⚠️ Resume not found in store, will need to fetch from API')
       set({
         currentResumeId: id,
         currentResume: null
@@ -258,7 +241,6 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
   },
 
   updatePersonalInfo: async (info: PersonalInfo) => {
-    console.log('📝 updatePersonalInfo called with:', info)
     const { currentResumeId, updateResume } = get()
     
     if (!currentResumeId) {
@@ -266,11 +248,8 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
       throw new Error('No resume selected')
     }
     
-    console.log('🔄 Updating resume', currentResumeId, 'with personal_info:', info)
-    
     try {
       await updateResume(currentResumeId, { personal_info: info })
-      console.log('✅ Personal info updated successfully')
     } catch (error) {
       console.error('❌ Failed to update personal info:', error)
       throw error

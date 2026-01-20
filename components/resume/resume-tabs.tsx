@@ -7,6 +7,7 @@ import { SummaryForm } from './forms/summary-form'
 import { ExperienceForm } from './forms/experience-form'
 import { EducationForm } from './forms/education-form'
 import { SkillsForm } from './forms/skills-form'
+import { CertificationForm } from './forms/certification-form'
 import { ATSScoreSection } from './ats-score-section'
 import { JDMatcherSection } from './jd-matcher-section'
 import { TemplateSelector } from './template-selector'
@@ -16,7 +17,7 @@ export function ResumeTabs() {
 
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-4xl">
-      <TabsList className="grid w-full grid-cols-4 sm:grid-cols-7 gap-1 h-auto p-1">
+      <TabsList className="grid w-full grid-cols-4 sm:grid-cols-8 gap-1 h-auto p-1">
         <TabsTrigger value="personal" className="text-xs sm:text-sm px-2 sm:px-3 py-2">
           <span className="sm:hidden">Info</span>
           <span className="hidden sm:inline">Personal</span>
@@ -30,7 +31,11 @@ export function ResumeTabs() {
           <span className="sm:hidden">Edu</span>
           <span className="hidden sm:inline">Education</span>
         </TabsTrigger>
-        <TabsTrigger value="skills" className="text-xs sm:text-sm px-2 sm:px-3 py-2 sm:col-span-1 col-span-4">Skills</TabsTrigger>
+        <TabsTrigger value="skills" className="text-xs sm:text-sm px-2 sm:px-3 py-2">Skills</TabsTrigger>
+        <TabsTrigger value="certifications" className="text-xs sm:text-sm px-2 sm:px-3 py-2">
+          <span className="sm:hidden">Cert</span>
+          <span className="hidden sm:inline">Certifications</span>
+        </TabsTrigger>
         <TabsTrigger value="ats" className="text-xs sm:text-sm px-2 sm:px-3 py-2 sm:col-span-1 col-span-2">
           <span className="sm:hidden">ATS</span>
           <span className="hidden sm:inline">ATS Score</span>
@@ -76,6 +81,13 @@ export function ResumeTabs() {
         <div className="space-y-4">
           <h2 className="text-xl sm:text-2xl font-bold">Skills</h2>
           <SkillsForm />
+        </div>
+      </TabsContent>
+
+      <TabsContent value="certifications" className="space-y-4">
+        <div className="space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold">Certifications</h2>
+          <CertificationForm />
         </div>
       </TabsContent>
 

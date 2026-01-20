@@ -27,6 +27,7 @@ export interface Education {
   startDate: string
   endDate: string
   gpa?: string
+  customDegree?: string
 }
 
 export interface Project {
@@ -43,6 +44,7 @@ export interface Certification {
   name: string
   issuer: string
   date: string
+  expiryDate?: string
   link?: string
 }
 
