@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { useState, useEffect } from 'react'
+import { useDebounce } from '@/hooks/use-debounce'
 
 export function SummaryForm() {
   const resume = useResumeStore((state) => state.currentResume)
@@ -22,19 +23,23 @@ export function SummaryForm() {
 
   if (!resume) return null
 
+  // Debounced function to update backend
+  const debouncedUpdateSummary = useDebounce((value: string) => {
+    console.log('📝 Sending debounced summary update to backend:', value.length, 'characters')
+    updateSummary(value).catch(error => {
+      console.error('❌ Failed to update summary:', error)
+      alert('Failed to update professional summary. Please try again.')
+    })
+  }, 500)
+
   const handleChange = (value: string) => {
     console.log('🔄 Updating professional summary:', value.length, 'characters')
     
     // Update local state immediately for responsive UI
     setLocalSummary(value)
     
-    // Update backend (async)
-    updateSummary(value).catch(error => {
-      console.error('❌ Failed to update summary:', error)
-      // Revert local state on error
-      setLocalSummary(resume.professionalSummary || '')
-      alert('Failed to update professional summary. Please try again.')
-    })
+    // Debounced backend update
+    debouncedUpdateSummary(value)
   }
 
   const wordCount = localSummary.split(/\s+/).filter(Boolean).length

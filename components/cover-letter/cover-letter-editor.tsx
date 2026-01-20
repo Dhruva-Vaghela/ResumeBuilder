@@ -6,10 +6,16 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useDebounce } from '@/hooks/use-debounce'
 
 export function CoverLetterEditor() {
   const letter = useCoverLetterStore((state) => state.currentLetter)
   const updateLetter = useCoverLetterStore((state) => state.updateCoverLetter)
+
+  // Debounced update function to reduce API calls
+  const debouncedUpdateLetter = useDebounce((updates: any) => {
+    updateLetter(updates)
+  }, 400)
 
   if (!letter) return null
 
@@ -32,7 +38,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="your-name"
                   value={letter.yourName}
-                  onChange={(e) => updateLetter({ yourName: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ yourName: e.target.value })}
                   placeholder="John Doe"
                 />
               </div>
@@ -41,7 +47,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="your-email"
                   value={letter.yourEmail}
-                  onChange={(e) => updateLetter({ yourEmail: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ yourEmail: e.target.value })}
                   placeholder="john@example.com"
                 />
               </div>
@@ -50,7 +56,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="your-phone"
                   value={letter.yourPhone}
-                  onChange={(e) => updateLetter({ yourPhone: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ yourPhone: e.target.value })}
                   placeholder="(555) 123-4567"
                 />
               </div>
@@ -59,7 +65,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="your-location"
                   value={letter.yourLocation}
-                  onChange={(e) => updateLetter({ yourLocation: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ yourLocation: e.target.value })}
                   placeholder="San Francisco, CA"
                 />
               </div>
@@ -78,7 +84,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="company"
                   value={letter.companyName}
-                  onChange={(e) => updateLetter({ companyName: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ companyName: e.target.value })}
                   placeholder="Acme Corporation"
                 />
               </div>
@@ -87,7 +93,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="company-location"
                   value={letter.companyLocation}
-                  onChange={(e) => updateLetter({ companyLocation: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ companyLocation: e.target.value })}
                   placeholder="New York, NY"
                 />
               </div>
@@ -96,7 +102,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="recipient-name"
                   value={letter.recipientName}
-                  onChange={(e) => updateLetter({ recipientName: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ recipientName: e.target.value })}
                   placeholder="Jane Smith"
                 />
               </div>
@@ -105,7 +111,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="recipient-title"
                   value={letter.recipientTitle}
-                  onChange={(e) => updateLetter({ recipientTitle: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ recipientTitle: e.target.value })}
                   placeholder="Hiring Manager"
                 />
               </div>
@@ -114,7 +120,7 @@ export function CoverLetterEditor() {
                 <Input
                   id="job-title"
                   value={letter.jobTitle}
-                  onChange={(e) => updateLetter({ jobTitle: e.target.value })}
+                  onChange={(e) => debouncedUpdateLetter({ jobTitle: e.target.value })}
                   placeholder="Senior Product Manager"
                 />
               </div>
@@ -132,7 +138,7 @@ export function CoverLetterEditor() {
               <Textarea
                 id="opening"
                 value={letter.openingParagraph}
-                onChange={(e) => updateLetter({ openingParagraph: e.target.value })}
+                onChange={(e) => debouncedUpdateLetter({ openingParagraph: e.target.value })}
                 placeholder="Express your interest in the position..."
                 rows={4}
               />
@@ -143,7 +149,7 @@ export function CoverLetterEditor() {
               <Textarea
                 id="body1"
                 value={letter.bodyParagraph1}
-                onChange={(e) => updateLetter({ bodyParagraph1: e.target.value })}
+                onChange={(e) => debouncedUpdateLetter({ bodyParagraph1: e.target.value })}
                 placeholder="Highlight your relevant experience and skills..."
                 rows={4}
               />
@@ -154,7 +160,7 @@ export function CoverLetterEditor() {
               <Textarea
                 id="body2"
                 value={letter.bodyParagraph2}
-                onChange={(e) => updateLetter({ bodyParagraph2: e.target.value })}
+                onChange={(e) => debouncedUpdateLetter({ bodyParagraph2: e.target.value })}
                 placeholder="Explain why you're a great fit for this role..."
                 rows={4}
               />
@@ -165,7 +171,7 @@ export function CoverLetterEditor() {
               <Textarea
                 id="closing"
                 value={letter.closingParagraph}
-                onChange={(e) => updateLetter({ closingParagraph: e.target.value })}
+                onChange={(e) => debouncedUpdateLetter({ closingParagraph: e.target.value })}
                 placeholder="Express enthusiasm and call to action..."
                 rows={3}
               />
@@ -183,7 +189,7 @@ export function CoverLetterEditor() {
               id="skills"
               value={letter.keySkills.join(', ')}
               onChange={(e) =>
-                updateLetter({
+                debouncedUpdateLetter({
                   keySkills: e.target.value.split(',').map((s) => s.trim()),
                 })
               }

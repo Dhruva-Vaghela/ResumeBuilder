@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useState, useEffect } from 'react'
+import { useDebounce } from '@/hooks/use-debounce'
 
 export function PersonalInfoForm() {
   const resume = useResumeStore((state) => state.currentResume)
@@ -36,10 +37,21 @@ export function PersonalInfoForm() {
 
   if (!resume) return null
 
+  // Debounced function to update backend
+  const debouncedUpdatePersonalInfo = useDebounce((updatedInfo: any) => {
+    console.log('📝 Sending debounced update to backend:', updatedInfo)
+    updatePersonalInfo(updatedInfo)
+      .then(() => {
+        console.log('✅ Personal info update successful')
+      })
+      .catch(error => {
+        console.error('❌ Failed to update personal info:', error)
+        alert('Failed to update personal information. Please try again.')
+      })
+  }, 500)
+
   const handleChange = (field: string, value: string) => {
     console.log('🔄 Updating personal info field:', field, 'with value:', value)
-    console.log('📋 Current resume before update:', resume?.title, resume?.id)
-    console.log('📋 Current personal info before update:', resume?.personalInfo)
     
     // Update local state immediately for responsive UI
     setLocalPersonalInfo(prev => ({
@@ -62,22 +74,8 @@ export function PersonalInfoForm() {
       [field]: value,
     }
     
-    console.log('📝 Sending updated personal info to backend:', updatedPersonalInfo)
-    
-    // Update backend (async)
-    updatePersonalInfo(updatedPersonalInfo)
-      .then(() => {
-        console.log('✅ Personal info update successful')
-      })
-      .catch(error => {
-        console.error('❌ Failed to update personal info:', error)
-        // Revert local state on error
-        setLocalPersonalInfo(prev => ({
-          ...prev,
-          [field]: currentPersonalInfo[field as keyof typeof currentPersonalInfo] || ''
-        }))
-        alert('Failed to update personal information. Please try again.')
-      })
+    // Debounced backend update
+    debouncedUpdatePersonalInfo(updatedPersonalInfo)
   }
 
   return (

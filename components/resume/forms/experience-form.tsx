@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Plus, Trash2 } from 'lucide-react'
+import { useDebounce } from '@/hooks/use-debounce'
 
 export function ExperienceForm() {
   const resume = useResumeStore((state) => state.currentResume)
@@ -18,6 +19,11 @@ export function ExperienceForm() {
   if (!resume) return null
 
   const experiences = resume.experience || []
+
+  // Debounced function to update backend
+  const debouncedUpdateExperience = useDebounce((updatedExperiences: Experience[]) => {
+    updateExperience(updatedExperiences)
+  }, 400)
 
   const handleAddExperience = () => {
     const newExp: Experience = {
@@ -37,7 +43,7 @@ export function ExperienceForm() {
     const updatedExperiences = experiences.map(exp => 
       exp.id === id ? { ...exp, ...updates } : exp
     )
-    updateExperience(updatedExperiences)
+    debouncedUpdateExperience(updatedExperiences)
   }
 
   const handleDeleteExperience = (id: string) => {

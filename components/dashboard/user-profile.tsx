@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { User, Save, ExternalLink } from 'lucide-react'
 import { toast } from 'sonner'
+import { useDebounce } from '@/hooks/use-debounce'
 
 interface Profile {
   id: string

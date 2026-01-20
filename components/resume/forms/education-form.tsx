@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Plus, Trash2 } from 'lucide-react'
+import { useDebounce } from '@/hooks/use-debounce'
 
 export function EducationForm() {
   const resume = useResumeStore((state) => state.currentResume)
@@ -15,6 +16,11 @@ export function EducationForm() {
   if (!resume) return null
 
   const education = resume.education || []
+
+  // Debounced function to update backend
+  const debouncedUpdateEducation = useDebounce((updatedEducation: Education[]) => {
+    updateEducation(updatedEducation)
+  }, 400)
 
   const handleAddEducation = () => {
     const newEdu: Education = {
@@ -34,7 +40,7 @@ export function EducationForm() {
     const updatedEducation = education.map(edu => 
       edu.id === id ? { ...edu, ...updates } : edu
     )
-    updateEducation(updatedEducation)
+    debouncedUpdateEducation(updatedEducation)
   }
 
   const handleDeleteEducation = (id: string) => {
